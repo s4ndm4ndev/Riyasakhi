@@ -9,8 +9,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Card
@@ -19,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,13 +54,11 @@ import com.rhythmcoders.riyasakhi.ui.common.remainingText
 @Composable
 fun HomeScreen(
     onAddBike: () -> Unit,
-    onAddOdometer: (bikeId: Long) -> Unit,
     onOpenBike: (bikeId: Long) -> Unit,
     autoOpenSingle: Boolean,
     onAutoOpened: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenPro: () -> Unit,
-    onOpenDocuments: () -> Unit,
     onOpenDebug: () -> Unit,
 ) {
     val container = rememberContainer()
@@ -84,61 +88,71 @@ fun HomeScreen(
                 },
             )
         },
-    ) { padding ->
-        val list = bikes
-        when {
-            list == null -> Unit
-            list.isEmpty() -> EmptyState(Modifier.padding(padding), onAddBike)
-            else -> LazyColumn(
-                Modifier.fillMaxSize().padding(padding),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                items(list, key = { it.bike.id }) { BikeCard(it, onAddOdometer, onOpenBike) }
-                item {
-                    OutlinedButton(onClick = onOpenDocuments, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                        Text(stringResource(R.string.documents_open))
-                    }
-                }
-                item {
-                    OutlinedButton(
-                        onClick = { if (ProRules.canAddBike(list.size, isPro)) onAddBike() else onOpenPro() }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+        // Secondary actions stay at the bottom, however few bikes there are.
+        bottomBar = {
+            val list = bikes
+            if (!list.isNullOrEmpty()) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    TextButton(
+                        onClick = { if (ProRules.canAddBike(list.size, isPro)) onAddBike() else onOpenPro() },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    ) {
+                        Icon(Icons.Filled.Add, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.home_add_bike))
                     }
-                }
-                if (BuildConfig.DEBUG) {
-                    item {
+                    if (BuildConfig.DEBUG) {
                         OutlinedButton(onClick = onOpenDebug, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(R.string.debug_open))
                         }
                     }
                 }
             }
+        },
+    ) { padding ->
+        val list = bikes
+        when {
+            list == null -> Unit
+            list.isEmpty() -> EmptyState(Modifier.padding(padding))
+            else -> LazyColumn(
+                Modifier.fillMaxSize().padding(padding),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                items(list, key = { it.bike.id }) { BikeCard(it, onOpenBike) }
+            }
         }
     }
 }
 
 @Composable
-private fun EmptyState(modifier: Modifier, onAddBike: () -> Unit) {
+private fun EmptyState(modifier: Modifier) {
     Column(
-        modifier.fillMaxSize().padding(24.dp),
+        modifier.fillMaxSize().padding(32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(stringResource(R.string.home_empty_title), style = MaterialTheme.typography.headlineSmall)
-        Text(stringResource(R.string.home_empty_body))
-        Button(onClick = onAddBike, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)) {
-            Text(stringResource(R.string.home_add_bike), style = MaterialTheme.typography.titleLarge)
-        }
+        Icon(
+            painterResource(R.drawable.ic_nav_bike),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(96.dp),
+        )
+        Text(stringResource(R.string.home_empty_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.home_empty_body), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
 @Composable
-private fun BikeCard(status: BikeStatus, onAddOdometer: (Long) -> Unit, onOpenBike: (Long) -> Unit) {
+private fun BikeCard(status: BikeStatus, onOpenBike: (Long) -> Unit) {
     Card(onClick = { onOpenBike(status.bike.id) }, modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(status.bike.nickname, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text(stringResource(R.string.home_current_km, formatKm(status.currentKm)), style = MaterialTheme.typography.headlineMedium)
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(status.bike.nickname, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                stringResource(R.string.home_current_km, formatKm(status.currentKm)),
+                style = MaterialTheme.typography.displaySmall,
+                fontWeight = FontWeight.Bold,
+            )
             val next = status.next
             if (next == null) {
                 Text(stringResource(R.string.home_nothing_due))
@@ -152,10 +166,6 @@ private fun BikeCard(status: BikeStatus, onAddOdometer: (Long) -> Unit, onOpenBi
                     style = MaterialTheme.typography.bodyLarge,
                 )
             }
-            Button(
-                onClick = { onAddOdometer(status.bike.id) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
-            ) { Text(stringResource(R.string.home_add_odometer), style = MaterialTheme.typography.titleLarge) }
         }
     }
 }

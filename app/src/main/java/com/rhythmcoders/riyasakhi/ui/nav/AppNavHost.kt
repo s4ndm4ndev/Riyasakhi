@@ -5,6 +5,12 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.ui.Modifier
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.compose.runtime.Composable
@@ -83,134 +89,159 @@ fun AppNavHost(openOdometerBikeId: Long? = null, onOdometerOpened: () -> Unit = 
     val navController = rememberNavController()
     // With a single bike, the first Home visit goes straight into that bike (back still reaches Home).
     var autoOpenDone by rememberSaveable { mutableStateOf(false) }
-    NavHost(navController = navController, startDestination = startDestination) {
-        composable(Routes.LANGUAGE) {
-            LanguageScreen(defaultTag = BuildConfig.DEFAULT_LANGUAGE) { tag ->
-                scope.launch {
-                    container.settings.setLanguageChosen()
-                    navController.navigate(Routes.HOME) { popUpTo(Routes.LANGUAGE) { inclusive = true } }
-                    // Recreates the activity with the new language.
-                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+    val current by navController.currentBackStackEntryAsState()
+    val route = current?.destination?.route
+    // One bar for all main screens, so it stays still while they change.
+    Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        bottomBar = {
+            if (route == Routes.HOME || route == Routes.DETAIL || route == Routes.DOCUMENTS) {
+                MainBottomBar(
+                    documentsSelected = route == Routes.DOCUMENTS,
+                    currentBikeId = if (route == Routes.DETAIL) current?.arguments?.getLong("bikeId") else null,
+                    onBikes = { navController.popBackStack(Routes.HOME, inclusive = false) },
+                    onDocuments = {
+                        navController.navigate(Routes.DOCUMENTS) {
+                            popUpTo(Routes.HOME)
+                            launchSingleTop = true
+                        }
+                    },
+                    onAddBike = { navController.navigate(Routes.ADD_BIKE) },
+                    onAddOdometer = { navController.navigate(Routes.odometer(it)) },
+                )
+            }
+        },
+    ) { padding ->
+        NavHost(
+            navController = navController,
+            startDestination = startDestination,
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding),
+        ) {
+            composable(Routes.LANGUAGE) {
+                LanguageScreen(defaultTag = BuildConfig.DEFAULT_LANGUAGE) { tag ->
+                    scope.launch {
+                        container.settings.setLanguageChosen()
+                        navController.navigate(Routes.HOME) { popUpTo(Routes.LANGUAGE) { inclusive = true } }
+                        // Recreates the activity with the new language.
+                        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+                    }
                 }
             }
-        }
-        composable(Routes.HOME) {
-            HomeScreen(
-                onAddBike = { navController.navigate(Routes.ADD_BIKE) },
-                onAddOdometer = { navController.navigate(Routes.odometer(it)) },
-                onOpenBike = { navController.navigate(Routes.detail(it)) },
-                autoOpenSingle = !autoOpenDone,
-                onAutoOpened = { autoOpenDone = true },
-                onOpenSettings = { navController.navigate(Routes.SETTINGS) },
-                onOpenPro = { navController.navigate(Routes.PRO) },
-                onOpenDocuments = { navController.navigate(Routes.DOCUMENTS) },
-                onOpenDebug = { navController.navigate(Routes.DEBUG) },
-            )
-        }
-        composable(Routes.ADD_BIKE) {
-            AddBikeScreen(
-                onClose = { navController.popBackStack() },
-                onLimitReached = { navController.navigate(Routes.PRO) { popUpTo(Routes.ADD_BIKE) { inclusive = true } } },
-                onSaved = {
-                    scope.launch {
-                        container.reminderScheduler.scheduleNext()
-                        // After the first bike: explain reminders, then ask for the notification permission.
-                        if (shouldShowPrimer(context, container.settings.notificationPrimerShown.first())) {
-                            navController.navigate(Routes.PRIMER) { popUpTo(Routes.ADD_BIKE) { inclusive = true } }
-                        } else {
-                            navController.popBackStack()
+            composable(Routes.HOME) {
+                HomeScreen(
+                    onAddBike = { navController.navigate(Routes.ADD_BIKE) },
+                    onOpenBike = { navController.navigate(Routes.detail(it)) },
+                    autoOpenSingle = !autoOpenDone,
+                    onAutoOpened = { autoOpenDone = true },
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    onOpenPro = { navController.navigate(Routes.PRO) },
+                    onOpenDebug = { navController.navigate(Routes.DEBUG) },
+                )
+            }
+            composable(Routes.ADD_BIKE) {
+                AddBikeScreen(
+                    onClose = { navController.popBackStack() },
+                    onLimitReached = { navController.navigate(Routes.PRO) { popUpTo(Routes.ADD_BIKE) { inclusive = true } } },
+                    onSaved = {
+                        scope.launch {
+                            container.reminderScheduler.scheduleNext()
+                            // After the first bike: explain reminders, then ask for the notification permission.
+                            if (shouldShowPrimer(context, container.settings.notificationPrimerShown.first())) {
+                                navController.navigate(Routes.PRIMER) { popUpTo(Routes.ADD_BIKE) { inclusive = true } }
+                            } else {
+                                navController.popBackStack()
+                            }
                         }
-                    }
-                },
-            )
+                    },
+                )
+            }
+            composable(Routes.PRIMER) {
+                NotificationPrimerScreen(
+                    onFinished = {
+                        scope.launch {
+                            container.settings.setNotificationPrimerShown()
+                            navController.navigate(Routes.HOME) { popUpTo(Routes.PRIMER) { inclusive = true } }
+                        }
+                    },
+                )
+            }
+            composable(Routes.DOCUMENTS) {
+                DocumentsScreen(
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    onAdd = { navController.navigate(Routes.documentEdit(null)) },
+                    onOpen = { navController.navigate(Routes.documentEdit(it)) },
+                )
+            }
+            composable(
+                Routes.DOCUMENT_EDIT,
+                arguments = listOf(navArgument("docId") { type = NavType.LongType }),
+            ) { entry ->
+                val id = entry.arguments?.getLong("docId") ?: -1L
+                DocumentEditorScreen(
+                    docId = id.takeIf { it >= 0 },
+                    onClose = { navController.popBackStack() },
+                    onOpenPro = { navController.navigate(Routes.PRO) },
+                )
+            }
+            composable(Routes.SETTINGS) {
+                SettingsScreen(
+                    onBack = { navController.popBackStack() },
+                    onRemindersHelp = { navController.navigate(Routes.REMINDERS_HELP) },
+                    onBackup = { navController.navigate(Routes.BACKUP) },
+                    onPro = { navController.navigate(Routes.PRO) },
+                    onEditBike = { navController.navigate(Routes.editBike(it)) },
+                    onAbout = { navController.navigate(Routes.ABOUT) },
+                )
+            }
+            composable(
+                Routes.EDIT_BIKE,
+                arguments = listOf(navArgument("bikeId") { type = NavType.LongType }),
+            ) { entry ->
+                EditBikeScreen(
+                    bikeId = entry.arguments?.getLong("bikeId") ?: return@composable,
+                    onBack = { navController.popBackStack() },
+                    // The bike's screens are gone with it, so start again from Home.
+                    onDeleted = { navController.navigate(Routes.HOME) { popUpTo(Routes.HOME) { inclusive = true } } },
+                )
+            }
+            composable(Routes.ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.PRO) { ProScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.BACKUP) { BackupScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.REMINDERS_HELP) { RemindersHelpScreen(onBack = { navController.popBackStack() }) }
+            composable(
+                Routes.ODOMETER,
+                arguments = listOf(navArgument("bikeId") { type = NavType.LongType }),
+            ) { entry ->
+                OdometerScreen(
+                    bikeId = entry.arguments?.getLong("bikeId") ?: return@composable,
+                    onClose = { navController.popBackStack() },
+                )
+            }
+            composable(
+                Routes.DETAIL,
+                arguments = listOf(navArgument("bikeId") { type = NavType.LongType }),
+            ) { entry ->
+                val id = entry.arguments?.getLong("bikeId") ?: return@composable
+                BikeDetailScreen(
+                    bikeId = id,
+                    onBack = { navController.popBackStack() },
+                    onOpenHistory = { navController.navigate(Routes.history(id)) },
+                    onEdit = { navController.navigate(Routes.editBike(id)) },
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    onOpenPro = { navController.navigate(Routes.PRO) },
+                )
+            }
+            composable(
+                Routes.HISTORY,
+                arguments = listOf(navArgument("bikeId") { type = NavType.LongType }),
+            ) { entry ->
+                HistoryScreen(
+                    bikeId = entry.arguments?.getLong("bikeId") ?: return@composable,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(Routes.DEBUG) { DebugScreen() }
         }
-        composable(Routes.PRIMER) {
-            NotificationPrimerScreen(
-                onFinished = {
-                    scope.launch {
-                        container.settings.setNotificationPrimerShown()
-                        navController.navigate(Routes.HOME) { popUpTo(Routes.PRIMER) { inclusive = true } }
-                    }
-                },
-            )
-        }
-        composable(Routes.DOCUMENTS) {
-            DocumentsScreen(
-                onBack = { navController.popBackStack() },
-                onAdd = { navController.navigate(Routes.documentEdit(null)) },
-                onOpen = { navController.navigate(Routes.documentEdit(it)) },
-            )
-        }
-        composable(
-            Routes.DOCUMENT_EDIT,
-            arguments = listOf(navArgument("docId") { type = NavType.LongType }),
-        ) { entry ->
-            val id = entry.arguments?.getLong("docId") ?: -1L
-            DocumentEditorScreen(
-                docId = id.takeIf { it >= 0 },
-                onClose = { navController.popBackStack() },
-                onOpenPro = { navController.navigate(Routes.PRO) },
-            )
-        }
-        composable(Routes.SETTINGS) {
-            SettingsScreen(
-                onBack = { navController.popBackStack() },
-                onRemindersHelp = { navController.navigate(Routes.REMINDERS_HELP) },
-                onBackup = { navController.navigate(Routes.BACKUP) },
-                onPro = { navController.navigate(Routes.PRO) },
-                onEditBike = { navController.navigate(Routes.editBike(it)) },
-                onAbout = { navController.navigate(Routes.ABOUT) },
-            )
-        }
-        composable(
-            Routes.EDIT_BIKE,
-            arguments = listOf(navArgument("bikeId") { type = NavType.LongType }),
-        ) { entry ->
-            EditBikeScreen(
-                bikeId = entry.arguments?.getLong("bikeId") ?: return@composable,
-                onBack = { navController.popBackStack() },
-                // The bike's screens are gone with it, so start again from Home.
-                onDeleted = { navController.navigate(Routes.HOME) { popUpTo(Routes.HOME) { inclusive = true } } },
-            )
-        }
-        composable(Routes.ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }
-        composable(Routes.PRO) { ProScreen(onBack = { navController.popBackStack() }) }
-        composable(Routes.BACKUP) { BackupScreen(onBack = { navController.popBackStack() }) }
-        composable(Routes.REMINDERS_HELP) { RemindersHelpScreen(onBack = { navController.popBackStack() }) }
-        composable(
-            Routes.ODOMETER,
-            arguments = listOf(navArgument("bikeId") { type = NavType.LongType }),
-        ) { entry ->
-            OdometerScreen(
-                bikeId = entry.arguments?.getLong("bikeId") ?: return@composable,
-                onClose = { navController.popBackStack() },
-            )
-        }
-        composable(
-            Routes.DETAIL,
-            arguments = listOf(navArgument("bikeId") { type = NavType.LongType }),
-        ) { entry ->
-            val id = entry.arguments?.getLong("bikeId") ?: return@composable
-            BikeDetailScreen(
-                bikeId = id,
-                onBack = { navController.popBackStack() },
-                onAddOdometer = { navController.navigate(Routes.odometer(id)) },
-                onOpenHistory = { navController.navigate(Routes.history(id)) },
-                onEdit = { navController.navigate(Routes.editBike(id)) },
-                onOpenDocuments = { navController.navigate(Routes.DOCUMENTS) },
-                onOpenPro = { navController.navigate(Routes.PRO) },
-            )
-        }
-        composable(
-            Routes.HISTORY,
-            arguments = listOf(navArgument("bikeId") { type = NavType.LongType }),
-        ) { entry ->
-            HistoryScreen(
-                bikeId = entry.arguments?.getLong("bikeId") ?: return@composable,
-                onBack = { navController.popBackStack() },
-            )
-        }
-        composable(Routes.DEBUG) { DebugScreen() }
     }
 
     // Tapped the odometer reminder: go straight to quick entry (the graph exists by the time this runs).

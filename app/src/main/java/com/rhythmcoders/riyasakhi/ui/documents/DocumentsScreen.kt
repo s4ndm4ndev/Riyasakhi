@@ -6,13 +6,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -78,7 +78,7 @@ fun DocStatusBadge(status: DocStatus, daysLeft: Int, modifier: Modifier = Modifi
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DocumentsScreen(onBack: () -> Unit, onAdd: () -> Unit, onOpen: (docId: Long) -> Unit) {
+fun DocumentsScreen(onOpenSettings: () -> Unit, onAdd: () -> Unit, onOpen: (docId: Long) -> Unit) {
     val container = rememberContainer()
     val vm: DocumentsViewModel = viewModel(
         factory = viewModelFactory { initializer { DocumentsViewModel(container.bikes, container.documents) } },
@@ -90,25 +90,28 @@ fun DocumentsScreen(onBack: () -> Unit, onAdd: () -> Unit, onOpen: (docId: Long)
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.documents_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
+                actions = {
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_open))
                     }
                 },
+            )
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = onAdd,
+                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                text = { Text(stringResource(R.string.documents_add)) },
             )
         },
     ) { padding ->
         val list = sections ?: return@Scaffold
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
+            // Room below the last card, so the add button never covers it.
+            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item {
-                Button(onClick = onAdd, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                    Text(stringResource(R.string.documents_add), style = MaterialTheme.typography.titleMedium)
-                }
-            }
             if (list.isEmpty()) item { Text(stringResource(R.string.documents_empty)) }
             list.forEach { section ->
                 item(key = "h-${section.bikeNickname}") {

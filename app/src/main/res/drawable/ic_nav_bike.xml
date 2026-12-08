@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple two-wheeler outline for the Bikes tab. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M5,13a3.5,3.5 0,1 0,0.01 0zM19,13a3.5,3.5 0,1 0,0.01 0zM5,16.5L9,11h6l4,5.5M9,11L7.5,9H5M15,11l-2,5.5H8.5M15,11l-1.5,-4.5H16"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -30,7 +30,7 @@ class BaselineProfileGenerator {
         // First launch only: language picker, then the four add-bike steps.
         ui.clickIfPresent("English")
         if (ui.waitFor("Add a bike", 3_000)) {
-            ui.click("Add a bike")
+            ui.clickDescription("Add a bike") // the round button in the bottom bar
             ui.typeInto("Nickname", "Dio")
             ui.click("Next")
             ui.click("Scooter")
@@ -42,11 +42,11 @@ class BaselineProfileGenerator {
         }
 
         // Home (or straight into the only bike) and the odometer quick entry.
-        ui.waitFor("+ Odometer", 5_000)
-        ui.click("+ Odometer")
+        ui.waitFor("Documents", 5_000)
+        ui.clickDescription("Odometer")
         ui.typeInto("Odometer reading", "12100")
         ui.click("Save")
-        ui.waitFor("+ Odometer", 5_000)
+        ui.waitFor("Documents", 5_000)
 
         // A few more of the screens people open first.
         ui.clickIfPresent("Documents")
@@ -67,6 +67,11 @@ private class UiAutomatorHelper(private val device: UiDevice) {
 
     fun click(text: String) {
         device.wait(Until.findObject(By.text(text)), 5_000)?.click()
+        device.waitForIdle()
+    }
+
+    fun clickDescription(text: String) {
+        device.wait(Until.findObject(By.desc(text)), 5_000)?.click()
         device.waitForIdle()
     }
 

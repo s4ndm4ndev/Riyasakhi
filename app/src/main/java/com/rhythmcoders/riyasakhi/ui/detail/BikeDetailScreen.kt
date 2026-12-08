@@ -17,6 +17,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -73,9 +76,8 @@ private enum class DialogKind { ACTIONS, SOURCE, INTERVAL }
 fun BikeDetailScreen(
     bikeId: Long,
     onBack: () -> Unit,
-    onAddOdometer: () -> Unit,
     onOpenHistory: () -> Unit,
-    onOpenDocuments: () -> Unit,
+    onOpenSettings: () -> Unit,
     onOpenPro: () -> Unit,
     onEdit: () -> Unit,
 ) {
@@ -108,6 +110,9 @@ fun BikeDetailScreen(
                     IconButton(onClick = onEdit) {
                         Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.edit_bike_open))
                     }
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_open))
+                    }
                 },
             )
         },
@@ -119,24 +124,24 @@ fun BikeDetailScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.home_current_km, formatKm(s.currentKm)), style = MaterialTheme.typography.headlineMedium)
-                    Button(onClick = onAddOdometer, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                        Text(stringResource(R.string.home_add_odometer), style = MaterialTheme.typography.titleMedium)
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        stringResource(R.string.home_current_km, formatKm(s.currentKm)),
+                        style = MaterialTheme.typography.displaySmall,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        FilledTonalButton(onClick = onOpenHistory, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                            Text(stringResource(R.string.detail_open_history), textAlign = TextAlign.Center)
+                        }
+                        FilledTonalButton(
+                            onClick = {
+                                // Pro feature: only the paywall is shown if it is not unlocked.
+                                if (isPro) pdfLauncher.launch("${s.bike.nickname}-service-history.pdf") else onOpenPro()
+                            },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text(stringResource(R.string.pdf_export), textAlign = TextAlign.Center) }
                     }
-                    OutlinedButton(onClick = onOpenHistory, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text(stringResource(R.string.detail_open_history))
-                    }
-                    OutlinedButton(onClick = onOpenDocuments, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text(stringResource(R.string.documents_open))
-                    }
-                    OutlinedButton(
-                        onClick = {
-                            // Pro feature: only the paywall is shown if it is not unlocked.
-                            if (isPro) pdfLauncher.launch("${s.bike.nickname}-service-history.pdf") else onOpenPro()
-                        },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) { Text(stringResource(R.string.pdf_export)) }
                 }
             }
             if (s.items.isEmpty()) item { Text(stringResource(R.string.home_nothing_due)) }

@@ -20,13 +20,17 @@
     <!-- Home -->
     <string name="home_title">My bikes</string>
     <string name="home_empty_title">Add your bike to get started</string>
-    <string name="home_empty_body">It takes less than a minute.</string>
+    <string name="home_empty_body">It takes less than a minute. Tap the button below.</string>
     <string name="home_add_bike">Add a bike</string>
-    <string name="home_add_odometer">+ Odometer</string>
     <string name="home_current_km">%1$s km</string>
     <string name="home_next_due">Next: %1$s</string>
     <string name="home_nothing_due">Nothing to track yet</string>
     <string name="home_item_with_remaining">%1$s · %2$s</string>
+
+    <!-- Bottom bar -->
+    <string name="nav_bikes">Bikes</string>
+    <string name="nav_odometer">Odometer</string>
+    <string name="nav_pick_bike">Which bike?</string>
 
     <!-- Status -->
     <string name="status_ok">OK</string>
@@ -205,7 +209,6 @@
     <string name="documents_add">Add a document</string>
     <string name="documents_empty">Add your revenue licence, insurance, emission test and driving licence. Riyasakhi will remind you before they expire.</string>
     <string name="documents_rider_section">My driving licence</string>
-    <string name="documents_open">Documents</string>
     <string name="documents_expires_on">Expires on %1$s</string>
     <plurals name="documents_photo_count">
         <item quantity="one">%1$d photo</item>
@@ -300,7 +303,7 @@
     <string name="pro_bike_limit_hint">The free version has one bike. Pro lets you add more.</string>
 
     <!-- Service history PDF -->
-    <string name="pdf_export">Export service history (PDF)</string>
+    <string name="pdf_export">Export PDF</string>
     <string name="pdf_saved_title">PDF saved</string>
     <string name="pdf_saved_body">Your service history was saved.</string>
     <string name="pdf_failed">The PDF could not be saved. Please try another place.</string>
