@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: what Auto Backup saves. Listing includes means everything else is left out. -->
+<full-backup-content>
+    <include domain="database" path="riyasakhi.db" />
+    <include domain="database" path="riyasakhi.db-wal" />
+    <include domain="database" path="riyasakhi.db-shm" />
+    <include domain="file" path="datastore/settings.preferences_pb" />
+    <include domain="file" path="documents" />
+</full-backup-content>

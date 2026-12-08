@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brand-specific steps for "Reminders not working?". Menu names differ between software versions. -->
+<resources>
+    <string-array name="oem_steps_xiaomi">
+        <item>Open Settings, then Apps, then Manage apps, then Riyasakhi.</item>
+        <item>Turn on Autostart.</item>
+        <item>Tap Battery saver (or Battery) and choose No restrictions.</item>
+        <item>Open the recent apps screen, press and hold the Riyasakhi card, and tap the lock icon.</item>
+    </string-array>
+    <string-array name="oem_steps_oppo">
+        <item>Open Settings, then Battery, then App battery management, then Riyasakhi.</item>
+        <item>Turn on Allow background activity.</item>
+        <item>Go back to Settings, then Apps, then Riyasakhi, and turn on Auto-launch if you see it.</item>
+    </string-array>
+    <string-array name="oem_steps_realme">
+        <item>Open Settings, then Battery, then App battery management, then Riyasakhi.</item>
+        <item>Turn on Allow background activity.</item>
+        <item>Open Settings, then App management, then Riyasakhi, then Battery usage, and allow auto-launch.</item>
+    </string-array>
+    <string-array name="oem_steps_vivo">
+        <item>Open Settings, then Battery, then Background power consumption management.</item>
+        <item>Find Riyasakhi and choose Allow high background power consumption.</item>
+        <item>Open Settings, then Apps, then Autostart, and turn on Riyasakhi.</item>
+    </string-array>
+    <string-array name="oem_steps_samsung">
+        <item>Open Settings, then Apps, then Riyasakhi, then Battery.</item>
+        <item>Choose Unrestricted.</item>
+        <item>Open Settings, then Battery, then Background usage limits, and make sure Riyasakhi is not in Sleeping apps or Deep sleeping apps.</item>
+    </string-array>
+    <string-array name="oem_steps_huawei">
+        <item>Open Settings, then Battery, then App launch.</item>
+        <item>Find Riyasakhi and switch it to Manage manually.</item>
+        <item>Turn on Auto-launch, Secondary launch and Run in background, then tap OK.</item>
+    </string-array>
+    <string-array name="oem_steps_other">
+        <item>Open Settings, then Apps, then Riyasakhi, then Battery.</item>
+        <item>Choose Unrestricted (or Don\'t optimise).</item>
+        <item>If your phone has an Autostart or Background activity list, make sure Riyasakhi is allowed there.</item>
+    </string-array>
+</resources>

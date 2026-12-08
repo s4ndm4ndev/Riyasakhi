@@ -1,0 +1,33 @@
+# --- AI / Claude tooling: never commit ---
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.claudeignore
+.mcp.json
+.codegraph/
+.cursor/
+.cursorrules
+.aider*
+.copilot/
+AGENTS.md
+GEMINI.md
+
+# --- Gradle / Android ---
+*.iml
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+keystore.properties
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Riyasakhi</string>
+
+    <!-- Common -->
+    <string name="action_next">Next</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="km_unit">km</string>
+    <string name="not_verified">Not yet verified</string>
+
+    <!-- Language picker (language names stay in their own script, never translated) -->
+    <string name="language_title" translatable="false">සිංහල · தமிழ் · English</string>
+    <string name="language_name_si" translatable="false">සිංහල</string>
+    <string name="language_name_ta" translatable="false">தமிழ்</string>
+    <string name="language_name_en" translatable="false">English</string>
+
+    <!-- Home -->
+    <string name="home_title">My bikes</string>
+    <string name="home_empty_title">Add your bike to get started</string>
+    <string name="home_empty_body">It takes less than a minute.</string>
+    <string name="home_add_bike">Add a bike</string>
+    <string name="home_add_odometer">+ Odometer</string>
+    <string name="home_current_km">%1$s km</string>
+    <string name="home_next_due">Next: %1$s</string>
+    <string name="home_nothing_due">Nothing to track yet</string>
+    <string name="home_item_with_remaining">%1$s · %2$s</string>
+
+    <!-- Status -->
+    <string name="status_ok">OK</string>
+    <string name="status_due_soon">Due soon</string>
+    <string name="status_overdue">Overdue</string>
+    <string name="remaining_km_left">%1$s km left</string>
+    <string name="remaining_km_over">%1$s km overdue</string>
+    <plurals name="remaining_days_left">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+    <plurals name="remaining_days_over">
+        <item quantity="one">%1$d day overdue</item>
+        <item quantity="other">%1$d days overdue</item>
+    </plurals>
+
+    <!-- Service items (REPLACE items are nouns, CHECK items say "Check") -->
+    <string name="item_engine_oil">Engine oil</string>
+    <string name="item_air_filter">Air filter</string>
+    <string name="item_spark_plug">Spark plug</string>
+    <string name="item_gear_oil">Gear oil</string>
+    <string name="item_brakes">Check brakes</string>
+    <string name="item_tyres">Check tyres</string>
+    <string name="item_chain">Check chain</string>
+    <string name="item_drive_belt">Check drive belt</string>
+    <string name="item_battery">Check battery</string>
+
+    <!-- Add bike -->
+    <string name="add_bike_title">Add a bike</string>
+    <string name="add_bike_step">Step %1$d of %2$d</string>
+    <string name="add_bike_nickname_title">What do you call your bike?</string>
+    <string name="add_bike_nickname_label">Nickname</string>
+    <string name="add_bike_type_title">What kind of bike is it?</string>
+    <string name="vehicle_scooter">Scooter</string>
+    <string name="vehicle_motorcycle">Motorcycle</string>
+    <string name="add_bike_model_title">Which model?</string>
+    <string name="add_bike_model_search">Search</string>
+    <string name="add_bike_model_not_listed">My model isn\'t listed</string>
+    <string name="add_bike_odometer_title">A few quick details</string>
+    <string name="add_bike_odometer_label">Odometer now (km)</string>
+    <string name="add_bike_oil_title">Engine oil type</string>
+    <string name="oil_mineral">Mineral</string>
+    <string name="oil_semi_synthetic">Semi-synthetic</string>
+    <string name="oil_fully_synthetic">Fully synthetic</string>
+    <string name="oil_unknown">I don\'t know</string>
+    <string name="add_bike_last_oil_label">Odometer at last oil change (optional)</string>
+    <string name="add_bike_last_oil_date">Date of last oil change: %1$s</string>
+    <string name="add_bike_last_oil_error">This can\'t be more than your odometer now.</string>
+    <string name="add_bike_save">Save bike</string>
+
+    <!-- Odometer entry -->
+    <string name="odometer_title">Odometer</string>
+    <string name="odometer_field_label">Odometer reading</string>
+    <string name="odometer_refuelled">I just refuelled</string>
+    <string name="odometer_save">Save</string>
+    <string name="odometer_invalid">Please enter a valid number.</string>
+    <string name="odometer_fix_last">Fix my last reading</string>
+    <string name="odometer_fixing_last">Fixing your last reading</string>
+    <string name="odometer_lower_title">Lower than last time</string>
+    <string name="odometer_lower_body">Your last reading was %1$s km. Was your odometer replaced or reset?</string>
+    <string name="odometer_lower_body_edit">The reading before this one was %1$s km, so this can\'t be lower.</string>
+    <string name="odometer_lower_replaced">Yes, it was replaced or reset</string>
+    <string name="odometer_edit_number">Change the number</string>
+    <string name="odometer_jump_title">Are you sure?</string>
+    <string name="odometer_jump_body">You entered %1$s km. That is a very long way since your last reading.</string>
+    <string name="odometer_jump_suggest">Did you mean %1$s?</string>
+    <string name="odometer_jump_use_suggested">Use %1$s</string>
+    <string name="odometer_jump_keep">Keep %1$s</string>
+
+    <!-- Bike detail -->
+    <string name="detail_open_history">Service history</string>
+    <string name="km_count">%1$s km</string>
+    <plurals name="months_count">
+        <item quantity="one">%1$d month</item>
+        <item quantity="other">%1$d months</item>
+    </plurals>
+    <string name="interval_every">Every %1$s</string>
+    <string name="interval_or">%1$s or %2$s</string>
+    <string name="source_user_setting">Your setting</string>
+    <string name="source_generic_oil">General oil-type range (lower bound), not a manufacturer figure</string>
+    <string name="source_local_practice">Common practice among Sri Lankan mechanics, not a manufacturer figure</string>
+    <string name="source_line">Source: %1$s</string>
+    <string name="source_dialog_title">Where this number comes from</string>
+    <string name="source_distance">Distance: %1$s. %2$s</string>
+    <string name="source_time">Time: %1$s. %2$s</string>
+    <string name="action_done">Done</string>
+    <string name="action_replaced">Replaced</string>
+    <string name="action_still_ok">Still OK</string>
+    <string name="action_cost_label">Cost in Rs (optional)</string>
+    <string name="action_note_label">Note (optional)</string>
+    <string name="action_change_interval">Change interval</string>
+    <string name="interval_dialog_title">%1$s: remind me every</string>
+    <string name="interval_km_label">Kilometres</string>
+    <string name="interval_months_label">Months</string>
+    <string name="interval_dialog_hint">Leave a box empty to ignore it. Your setting is used instead of the built-in numbers.</string>
+    <string name="interval_use_default">Use the default</string>
+
+    <!-- Service history -->
+    <string name="history_title">Service history</string>
+    <string name="history_empty">Nothing logged yet. Tap an item on the bike screen when you service it.</string>
+    <string name="outcome_replaced">Replaced</string>
+    <string name="outcome_checked_ok">Checked, still OK</string>
+    <string name="history_line">%1$s km · %2$s</string>
+    <string name="history_cost">Rs %1$s</string>
+    <string name="history_delete">Delete</string>
+    <string name="history_delete_title">Delete this entry?</string>
+    <string name="history_delete_body">The reminder for this item will go back to the previous service.</string>
+
+    <!-- Notification permission primer -->
+    <string name="primer_title">Stay on top of your bike</string>
+    <string name="primer_body">Riyasakhi can remind you to update your odometer, and tell you when a service or a document is due. To do that it needs to show notifications.</string>
+    <string name="primer_allow">Allow reminders</string>
+    <string name="primer_not_now">Not now</string>
+    <string name="primer_still_works">The app still works without them. You will see everything on the bike screen.</string>
+
+    <!-- Notification channels -->
+    <string name="channel_odometer_name">Odometer reminders</string>
+    <string name="channel_odometer_desc">A nudge to enter your odometer reading.</string>
+    <string name="channel_service_name">Service alerts</string>
+    <string name="channel_service_desc">When something is due soon or overdue.</string>
+    <string name="channel_document_name">Document alerts</string>
+    <string name="channel_document_desc">When a licence, insurance or test is about to expire.</string>
+
+    <!-- Notifications -->
+    <string name="notif_odometer_title">Update your odometer</string>
+    <string name="notif_odometer_text">How far has %1$s gone? Tap to enter the reading.</string>
+    <string name="notif_service_title">Service reminder</string>
+    <string name="notif_service_line">%1$s: %2$s (%3$s)</string>
+    <plurals name="notif_service_summary">
+        <item quantity="one">%1$d item needs attention</item>
+        <item quantity="other">%1$d items need attention</item>
+    </plurals>
+    <string name="notif_doc_title">Document reminder</string>
+    <string name="notif_doc_expired">%1$s has expired</string>
+    <string name="notif_doc_expires_today">%1$s expires today</string>
+    <plurals name="notif_doc_expires_in">
+        <item quantity="one">%1$s expires in %2$d day</item>
+        <item quantity="other">%1$s expires in %2$d days</item>
+    </plurals>
+    <string name="doc_revenue_licence">Revenue licence</string>
+    <string name="doc_insurance">Insurance</string>
+    <string name="doc_emission_test">Emission test</string>
+    <string name="doc_driving_licence">Driving licence</string>
+    <string name="doc_other">Document</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_open">Settings</string>
+    <string name="settings_reminders_section">Reminders</string>
+    <string name="settings_notifications_off">Notifications are turned off for Riyasakhi, so reminders cannot reach you.</string>
+    <string name="settings_notifications_turn_on">Turn notifications on</string>
+    <string name="settings_frequency_title">Ask for my odometer</string>
+    <string name="frequency_weekly">Every week</string>
+    <string name="frequency_every_3_days">Every 3 days</string>
+    <string name="frequency_daily">Every day</string>
+    <string name="settings_time_value">Reminder time: %1$s</string>
+    <string name="settings_reminders_not_working">Reminders not working?</string>
+
+    <!-- Reminders not working -->
+    <string name="help_title">Reminders not working?</string>
+    <string name="help_intro">Some phones stop apps from running in the background to save battery. That can stop reminders. A few changes in your phone settings fix it.</string>
+    <string name="help_phone">Your phone: %1$s</string>
+    <string name="help_step">%1$d. %2$s</string>
+    <string name="help_open_battery_settings">Open battery settings</string>
+    <string name="help_footer">Menu names vary between phone versions. If you cannot find an option, search for battery or autostart in the Settings of your phone.</string>
+    <string name="brand_xiaomi">Xiaomi, Redmi or POCO</string>
+    <string name="brand_oppo">Oppo</string>
+    <string name="brand_realme">Realme</string>
+    <string name="brand_vivo">Vivo</string>
+    <string name="brand_samsung">Samsung</string>
+    <string name="brand_huawei">Huawei or Honor</string>
+    <string name="brand_other">Other phone</string>
+
+    <!-- Documents -->
+    <string name="documents_title">Documents</string>
+    <string name="documents_add">Add a document</string>
+    <string name="documents_empty">Add your revenue licence, insurance, emission test and driving licence. Riyasakhi will remind you before they expire.</string>
+    <string name="documents_rider_section">My driving licence</string>
+    <string name="documents_open">Documents</string>
+    <string name="documents_expires_on">Expires on %1$s</string>
+    <plurals name="documents_photo_count">
+        <item quantity="one">%1$d photo</item>
+        <item quantity="other">%1$d photos</item>
+    </plurals>
+    <string name="doc_status_valid">Valid</string>
+    <string name="doc_expires_today">Expires today</string>
+    <plurals name="doc_days_left">
+        <item quantity="one">Expires in %1$d day</item>
+        <item quantity="other">Expires in %1$d days</item>
+    </plurals>
+    <plurals name="doc_expired_ago">
+        <item quantity="one">Expired %1$d day ago</item>
+        <item quantity="other">Expired %1$d days ago</item>
+    </plurals>
+    <string name="doc_editor_add_title">Add a document</string>
+    <string name="doc_editor_edit_title">Edit document</string>
+    <string name="doc_editor_type">What is it?</string>
+    <string name="doc_editor_bike">Which bike?</string>
+    <string name="doc_editor_label">Note, for example the policy number (optional)</string>
+    <string name="doc_editor_expiry_pick">Pick the expiry date</string>
+    <string name="doc_editor_expiry_value">Expiry date: %1$s</string>
+    <string name="doc_editor_expiry_required">Please pick the expiry date.</string>
+    <string name="doc_editor_photos">Photos</string>
+    <string name="doc_editor_choose_photo">Choose a photo</string>
+    <string name="doc_editor_take_photo">Take a photo</string>
+    <string name="doc_editor_delete">Delete</string>
+    <string name="doc_editor_delete_title">Delete this document?</string>
+    <string name="doc_editor_delete_body">The document and its photos will be removed from your phone.</string>
+    <string name="doc_photo_description">Photo of the document</string>
+    <string name="doc_photo_remove">Remove photo</string>
+    <string name="doc_photo_close">Close</string>
+    <string name="doc_photo_failed">That photo could not be saved. Please try another one.</string>
+    <string name="doc_photo_limit_title">One photo for now</string>
+    <string name="doc_photo_limit_body">The free version keeps one photo for each document. Riyasakhi Pro lets you add as many as you like.</string>
+
+    <!-- Backup -->
+    <string name="backup_open">Backup and restore</string>
+    <string name="backup_title">Backup and restore</string>
+    <string name="backup_auto_info">Google backup on your phone also keeps your bikes, documents and photos safe when you change phones. Everything stays on your phone otherwise.</string>
+    <string name="backup_file_info">You can also save a backup file yourself. Keep it in Google Drive, send it to yourself, or copy it to your computer. Restoring it replaces everything on this phone.</string>
+    <string name="backup_save">Save a backup file</string>
+    <string name="backup_restore">Restore from a backup file</string>
+    <string name="backup_restore_confirm_title">Replace everything?</string>
+    <string name="backup_restore_confirm_body">This replaces all bikes, service history, documents and photos on this phone with what is in the backup file. It cannot be undone.</string>
+    <string name="backup_restore_confirm">Replace</string>
+    <string name="backup_saved_title">Backup saved</string>
+    <string name="backup_restored_title">Backup restored</string>
+    <string name="backup_summary">%1$s, %2$s, %3$s.</string>
+    <plurals name="backup_bikes">
+        <item quantity="one">%1$d bike</item>
+        <item quantity="other">%1$d bikes</item>
+    </plurals>
+    <plurals name="backup_documents">
+        <item quantity="one">%1$d document</item>
+        <item quantity="other">%1$d documents</item>
+    </plurals>
+    <plurals name="backup_photos">
+        <item quantity="one">%1$d photo</item>
+        <item quantity="other">%1$d photos</item>
+    </plurals>
+    <string name="backup_failed_title">That did not work</string>
+    <string name="backup_save_failed">The backup file could not be saved. Please try another place.</string>
+    <string name="backup_not_a_backup">That file is not a Riyasakhi backup. Nothing was changed.</string>
+    <string name="backup_too_new">That backup was made by a newer version of Riyasakhi. Please update the app and try again. Nothing was changed.</string>
+    <string name="backup_corrupt">That backup file is damaged. Nothing was changed.</string>
+    <string name="backup_restore_failed">The backup could not be restored. Please try again.</string>
+
+    <!-- Pro -->
+    <string name="pro_title">Riyasakhi Pro</string>
+    <string name="pro_open">Riyasakhi Pro</string>
+    <string name="pro_headline">Unlock everything with one payment</string>
+    <string name="pro_adds">Pro adds</string>
+    <string name="pro_feature_line">• %1$s</string>
+    <string name="pro_feature_bikes">More than one bike</string>
+    <string name="pro_feature_pdf">A printable service history (PDF) to show a buyer</string>
+    <string name="pro_feature_photos">As many photos as you like for each document</string>
+    <string name="pro_free_note">Reminders, the odometer log, service history, document reminders and backup stay free.</string>
+    <string name="pro_price_once">%1$s, paid once</string>
+    <string name="pro_price_unavailable">The price could not be loaded. Check your connection and try again.</string>
+    <string name="pro_buy">Get Pro</string>
+    <string name="pro_restore">Restore my purchase</string>
+    <string name="pro_active_title">You have Pro</string>
+    <string name="pro_active_body">Thank you for supporting Riyasakhi.</string>
+    <string name="pro_msg_purchased">Thank you! Pro is now unlocked.</string>
+    <string name="pro_msg_pending">Your payment is still being processed. Pro will unlock as soon as it completes.</string>
+    <string name="pro_msg_unavailable">Google Play is not available right now. Check your connection and try again.</string>
+    <string name="pro_msg_failed">The purchase did not go through. You have not been charged.</string>
+    <string name="pro_msg_restored">Pro is restored.</string>
+    <string name="pro_msg_nothing_to_restore">No earlier purchase was found for this Google account.</string>
+    <string name="pro_see">See Pro</string>
+    <string name="pro_bike_limit_hint">The free version has one bike. Pro lets you add more.</string>
+
+    <!-- Service history PDF -->
+    <string name="pdf_export">Export service history (PDF)</string>
+    <string name="pdf_saved_title">PDF saved</string>
+    <string name="pdf_saved_body">Your service history was saved.</string>
+    <string name="pdf_failed">The PDF could not be saved. Please try another place.</string>
+    <string name="pdf_title">Service history</string>
+    <string name="pdf_type">Type: %1$s</string>
+    <string name="pdf_model">Model: %1$s</string>
+    <string name="pdf_first_record">First record: %1$s km on %2$s</string>
+    <string name="pdf_latest_record">Latest reading: %1$s km on %2$s</string>
+    <plurals name="pdf_service_count">
+        <item quantity="one">%1$d service recorded</item>
+        <item quantity="other">%1$d services recorded</item>
+    </plurals>
+    <string name="pdf_total_cost">Total spent on services: Rs %1$s</string>
+    <string name="pdf_prepared">Prepared on %1$s</string>
+    <string name="pdf_disclaimer">Written by the owner in the Riyasakhi app. Not checked by a garage.</string>
+    <string name="pdf_section_services">Services</string>
+    <string name="pdf_no_services">No services have been recorded yet.</string>
+    <string name="pdf_col_date">Date</string>
+    <string name="pdf_col_km">Km</string>
+    <string name="pdf_col_item">Item</string>
+    <string name="pdf_col_action">Action</string>
+    <string name="pdf_col_cost">Cost (Rs)</string>
+    <string name="pdf_col_note">Note</string>
+    <string name="pdf_running_header">%1$s: service history</string>
+    <string name="pdf_footer">Generated by Riyasakhi · Page %1$d of %2$d</string>
+
+    <!-- Edit bike -->
+    <string name="edit_bike_title">Edit bike</string>
+    <string name="edit_bike_open">Edit this bike</string>
+    <string name="edit_bike_conditions">How do you ride?</string>
+    <string name="conditions_city">Sri Lankan city roads</string>
+    <string name="conditions_normal">Normal, as the maker states</string>
+    <string name="edit_bike_start_km">Odometer when you added this bike</string>
+    <string name="edit_bike_start_km_hint">Change this only if you typed it wrongly.</string>
+    <string name="edit_bike_start_km_error">This cannot be more than your odometer now.</string>
+    <string name="edit_bike_delete">Delete this bike</string>
+    <string name="edit_bike_delete_title">Delete %1$s?</string>
+    <string name="edit_bike_delete_body">Its odometer readings, service history, documents and photos will be removed from your phone. This cannot be undone.</string>
+    <string name="edit_bike_delete_confirm">Delete</string>
+
+    <!-- Settings: language, bikes, about -->
+    <string name="settings_language">Language</string>
+    <string name="settings_bikes">My bikes</string>
+    <string name="settings_bike_row">%1$s · %2$s</string>
+    <string name="about_title">About and privacy</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_publisher">Made by Rhythm Coders</string>
+    <string name="about_privacy_title">Your privacy</string>
+    <string name="about_privacy_device">Your bikes, odometer readings, service history, documents and photos are kept on your phone.</string>
+    <string name="about_privacy_not">There are no accounts, no ads and no tracking. The app has no internet permission and never asks for your location.</string>
+    <string name="about_privacy_backup">If Google backup is on, your phone may keep a copy in your own Google account. A backup file you save yourself goes only where you put it.</string>
+    <string name="about_privacy_payment">Riyasakhi Pro is paid through Google Play. We never see your payment details.</string>
+    <string name="about_privacy_delete">To delete your data, delete a bike or a document in the app, or uninstall the app.</string>
+
+    <!-- Debug (debug builds only) -->
+    <string name="debug_title">Debug</string>
+    <string name="debug_open">Open debug screen</string>
+    <string name="debug_loading">Loading...</string>
+    <string name="debug_catalog_summary">Catalog: %1$d models, %2$d items</string>
+    <string name="debug_validation_problems">Validation problems: %1$d</string>
+    <string name="debug_sample_header">Sample scooter (generic, city roads)</string>
+    <string name="debug_no_items">No items have intervals yet</string>
+    <string name="debug_item_line">%1$s: %2$s km / %3$s months, %4$s (%5$s)</string>
+</resources>

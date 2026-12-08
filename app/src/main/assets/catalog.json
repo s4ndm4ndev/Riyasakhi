@@ -1,0 +1,1396 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "key": "engine_oil",
+   "kind": "REPLACE",
+   "appliesTo": [
+    "SCOOTER",
+    "MOTORCYCLE"
+   ]
+  },
+  {
+   "key": "air_filter",
+   "kind": "REPLACE",
+   "appliesTo": [
+    "SCOOTER",
+    "MOTORCYCLE"
+   ]
+  },
+  {
+   "key": "spark_plug",
+   "kind": "REPLACE",
+   "appliesTo": [
+    "SCOOTER",
+    "MOTORCYCLE"
+   ]
+  },
+  {
+   "key": "brakes",
+   "kind": "CHECK",
+   "appliesTo": [
+    "SCOOTER",
+    "MOTORCYCLE"
+   ]
+  },
+  {
+   "key": "tyres",
+   "kind": "CHECK",
+   "appliesTo": [
+    "SCOOTER",
+    "MOTORCYCLE"
+   ]
+  },
+  {
+   "key": "chain",
+   "kind": "CHECK",
+   "appliesTo": [
+    "MOTORCYCLE"
+   ]
+  },
+  {
+   "key": "drive_belt",
+   "kind": "CHECK",
+   "appliesTo": [
+    "SCOOTER"
+   ]
+  },
+  {
+   "key": "gear_oil",
+   "kind": "REPLACE",
+   "appliesTo": [
+    "SCOOTER"
+   ]
+  },
+  {
+   "key": "battery",
+   "kind": "CHECK",
+   "appliesTo": [
+    "SCOOTER",
+    "MOTORCYCLE"
+   ]
+  }
+ ],
+ "genericOilLimitsKm": {
+  "MINERAL": 2000,
+  "SEMI_SYNTHETIC": 3000,
+  "FULLY_SYNTHETIC": 5000,
+  "UNKNOWN": 2000
+ },
+ "genericOilSource": "@generic_oil",
+ "localPracticeSource": "@local_practice",
+ "models": [
+  {
+   "key": "honda_dio_110",
+   "make": "Honda",
+   "model": "Dio 110",
+   "type": "SCOOTER",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "drive_belt",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "gear_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "honda_activa",
+   "make": "Honda",
+   "model": "Activa",
+   "type": "SCOOTER",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "drive_belt",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "gear_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "honda_grazia",
+   "make": "Honda",
+   "model": "Grazia",
+   "type": "SCOOTER",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "drive_belt",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "gear_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "bajaj_ct100",
+   "make": "Bajaj",
+   "model": "CT100",
+   "type": "MOTORCYCLE",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "chain",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "bajaj_platina",
+   "make": "Bajaj",
+   "model": "Platina",
+   "type": "MOTORCYCLE",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "chain",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "bajaj_discover",
+   "make": "Bajaj",
+   "model": "Discover",
+   "type": "MOTORCYCLE",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "chain",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "bajaj_pulsar_150",
+   "make": "Bajaj",
+   "model": "Pulsar 150",
+   "type": "MOTORCYCLE",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "chain",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "bajaj_pulsar_ns160",
+   "make": "Bajaj",
+   "model": "Pulsar NS160",
+   "type": "MOTORCYCLE",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "chain",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "bajaj_pulsar_ns200",
+   "make": "Bajaj",
+   "model": "Pulsar NS200",
+   "type": "MOTORCYCLE",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "chain",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "tvs_ntorq",
+   "make": "TVS",
+   "model": "Ntorq",
+   "type": "SCOOTER",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "drive_belt",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "gear_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "tvs_jupiter",
+   "make": "TVS",
+   "model": "Jupiter",
+   "type": "SCOOTER",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "drive_belt",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "gear_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "tvs_apache_rtr_160",
+   "make": "TVS",
+   "model": "Apache RTR 160",
+   "type": "MOTORCYCLE",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "chain",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "yamaha_ray_zr",
+   "make": "Yamaha",
+   "model": "Ray ZR",
+   "type": "SCOOTER",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "drive_belt",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "gear_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "yamaha_fz",
+   "make": "Yamaha",
+   "model": "FZ",
+   "type": "MOTORCYCLE",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "chain",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "hero_pleasure",
+   "make": "Hero",
+   "model": "Pleasure",
+   "type": "SCOOTER",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "drive_belt",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "gear_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "hero_maestro",
+   "make": "Hero",
+   "model": "Maestro",
+   "type": "SCOOTER",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "drive_belt",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "gear_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "key": "hero_splendor",
+   "make": "Hero",
+   "model": "Splendor",
+   "type": "MOTORCYCLE",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "chain",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  }
+ ],
+ "generic": [
+  {
+   "type": "SCOOTER",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "drive_belt",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "gear_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  },
+  {
+   "type": "MOTORCYCLE",
+   "verified": false,
+   "rules": [
+    {
+     "item": "engine_oil",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "air_filter",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "spark_plug",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "brakes",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "tyres",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "chain",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    },
+    {
+     "item": "battery",
+     "factoryKm": null,
+     "factoryMonths": null,
+     "localKm": null,
+     "localMonths": null,
+     "source": "TODO"
+    }
+   ]
+  }
+ ],
+ "oilProducts": [
+  {
+   "id": "mobil_super_moto_20w40",
+   "name": "Mobil Super Moto 20W-40",
+   "oilType": "SEMI_SYNTHETIC",
+   "ratedKm": 6000,
+   "source": "Mobil Sri Lanka product page (drain interval up to 6,000 km)"
+  }
+ ]
+}
